@@ -1,0 +1,15 @@
+name: zh-backend-<sdcbfe>
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: course_manager
+      POSTGRES_PASSWORD: Secret12345678.
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+
+volumes:
+  pgdata:
