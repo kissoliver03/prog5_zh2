@@ -29,7 +29,7 @@ public class StudentController {
         return studentService.listAllStudents();
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     @Operation(summary = "Hallgató lekérdezése", description = "Visszaad egy hallgatót az azonosítója alapján.")
     public StudentDTO loadStudent(@PathVariable Long id){
         return studentService.loadStudent(id);
@@ -38,17 +38,17 @@ public class StudentController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Új hallgató létrehozása", description = "Létrehoz egy új hallgatót érvényes névvel és email címmel.")
-    public StudentDTO createStudent(@Valid @RequestBody SaveStudentDTO dto){
-        return studentService.createStudent(modelMapper.map(dto, StudentDTO.class));
+    public StudentDTO createStudent(@Valid @RequestBody StudentDTO dto){
+        return studentService.createStudent(modelMapper.map(dto, SaveStudentDTO.class));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Hallgató módosítása", description = "Frissíti egy meglévő hallgató adatait az azonosítója alapján.")
-    public StudentDTO updateStudent(@PathVariable Long id, @Valid @RequestBody SaveStudentDTO dto){
-        return studentService.updateStudent(id, modelMapper.map(dto, StudentDTO.class));
+    public StudentDTO editStudent(@PathVariable Long id, @Valid @RequestBody StudentDTO dto){
+        return studentService.updateStudent(id, modelMapper.map(dto, SaveStudentDTO.class));
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Hallgató törlése", description = "Törli a megadott hallgatót az azonosítója alapján.")
     public void deleteStudent(@PathVariable Long id){

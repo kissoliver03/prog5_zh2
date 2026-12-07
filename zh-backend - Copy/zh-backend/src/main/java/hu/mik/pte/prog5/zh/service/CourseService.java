@@ -24,7 +24,7 @@ public class CourseService {
     private final StudentRepository studentRepository;
     private final ModelMapper modelMapper;
 
-    public List<CourseDTO> listAllCourse(){
+    public List<CourseDTO> listAllCourses(){
         return courseRepository.findAllByArchivedFalse().stream()
                 .map(course -> modelMapper.map(course, CourseDTO.class))
                 .toList();
@@ -36,6 +36,7 @@ public class CourseService {
         return modelMapper.map(course, CourseDTO.class);
     }
 
+    @Transactional
     public CourseDTO createCourse(SaveCourseDTO saveCourseDTO){
         Course course = modelMapper.map(saveCourseDTO, Course.class);
         course.setId(null);
@@ -57,6 +58,7 @@ public class CourseService {
         return modelMapper.map(saved, CourseDTO.class);
     }
 
+    @Transactional
     public void deleteCourse(Long id){
         Course existing = courseRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found with id" + id));

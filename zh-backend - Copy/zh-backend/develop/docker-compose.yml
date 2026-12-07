@@ -1,4 +1,4 @@
-name: zh-backend-<sdcbfe>
+name: zh-backend-sdcbfe
 services:
   postgres:
     image: postgres:18-alpine

@@ -17,7 +17,7 @@ import java.util.List;
 //Ennek kiegészítése, vagy módosítása szükséges lehet, annak függvényében, hogy mi a választott technológia
 @CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("api/courses")
+@RequestMapping("/api/courses")
 @RequiredArgsConstructor
 @Tag(name= "Courses", description = "Kurzusok és kurzusjelentkezések kezelése.")
 public class CourseController {
@@ -27,7 +27,7 @@ public class CourseController {
     @GetMapping
     @Operation(summary = "Kurzusok listája", description = "Visszaadja az összes nem archivált kurzust.")
     public List<CourseDTO> listAllCourses(){
-        return courseService.listAllCourse();
+        return courseService.listAllCourses();
     }
 
     @GetMapping("/{id}")
@@ -70,6 +70,9 @@ public class CourseController {
     }
 
     @DeleteMapping("/{courseId}/students/{studentId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Hallgató leadása kurzusról", description = "Megszünteti a hallgató és a kurzus közötti hozzárendelést.")
-    public void dropStudent(@PathVariable Long studentId, @PathVariable Long courseId){}
+    public void dropStudent(@PathVariable Long studentId, @PathVariable Long courseId){
+        courseService.dropStudent(studentId, courseId);
+    }
 }
