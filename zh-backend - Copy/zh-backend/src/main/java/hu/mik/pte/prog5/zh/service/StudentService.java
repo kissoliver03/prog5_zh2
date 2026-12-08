@@ -53,9 +53,8 @@ public class StudentService {
 
     @Transactional
     public void deleteStudent(Long id) {
-        if(!studentRepository.existsById(id)){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found with this id" + id);
-        }
-        studentRepository.deleteById(id);
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student not found with this id" + id));
+        studentRepository.delete(student);
     }
 }
